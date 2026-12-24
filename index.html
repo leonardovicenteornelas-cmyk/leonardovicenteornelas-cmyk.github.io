@@ -180,6 +180,50 @@
     .arch-strip strong { color: var(--cyan); }
     .arch-arrow { color: var(--cyan); font-weight: 800; }
 
+    /* REAL SCREENS GALLERY + LIGHTBOX */
+    .screens-block { margin-top: 20px; }
+    .screens-title {
+      font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 1.3px; color: var(--cyan); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .screens-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .screens-grid.single { grid-template-columns: minmax(0, 520px); }
+    .screen-item {
+      background: rgba(6, 10, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px; overflow: hidden; cursor: zoom-in;
+      transition: transform .18s, border-color .18s;
+      display: flex; flex-direction: column;
+    }
+    .screen-item:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .screen-item img {
+      width: 100%; height: 178px; object-fit: cover; object-position: top; display: block;
+      background: #0b132b;
+    }
+    .screen-item.portrait img { object-fit: contain; background: #090f20; }
+    .screen-cap {
+      padding: 9px 12px; font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .screen-cap span:last-child { color: var(--cyan); font-weight: 700; font-size: 0.75rem; white-space: nowrap; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      background: rgba(3, 7, 18, 0.92); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1120px; max-height: 90vh; display: flex; flex-direction: column; gap: 12px; align-items: center;
+    }
+    .lightbox img {
+      max-width: 100%; max-height: 80vh; border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45); box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    .lightbox-caption { color: #e2e8f0; font-size: 0.95rem; font-weight: 600; text-align: center; }
+
     /* 30-60-90 & STACK */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .stack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -205,7 +249,7 @@
 
     @media (max-width: 960px) {
       .metrics-grid, .flow-grid { grid-template-columns: repeat(2, 1fr); }
-      .case-cols, .grid-3, .stack-grid { grid-template-columns: 1fr; }
+      .case-cols, .grid-3, .stack-grid, .screens-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
     @media (max-width: 560px) {
@@ -350,6 +394,31 @@
               <span>Web &amp; Mobile (React / Vite / Python)</span><span class="arch-arrow">→</span>
               <span>Deploy &amp; Saídas (GitHub / Vercel / PIX / PDF / Excel)</span>
             </div>
+            <div class="screens-block">
+              <div class="screens-title">📸 Telas Reais do Ecossistema em Produção (clique para ampliar)</div>
+              <div class="screens-grid">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/konnect-hubs.png','Konnect ERP — Arquitetura Modular com 8 Hubs Corporativos Integrados')">
+                  <img src="./assets/screens/konnect-hubs.png" alt="Konnect ERP 8 Hubs">
+                  <div class="screen-cap"><span>8 Hubs &amp; Módulos Integrados</span><span>Ampliar ↗</span></div>
+                </div>
+                <div class="screen-item" onclick="openLightbox('./assets/screens/konnect-diretoria.png','Hub Diretoria &amp; Finanças — Central de Pagamentos, BI Executivo, Atas IA e Marketing IA')">
+                  <img src="./assets/screens/konnect-diretoria.png" alt="Hub Diretoria e Finanças">
+                  <div class="screen-cap"><span>Hub Diretoria, Finanças &amp; IA</span><span>Ampliar ↗</span></div>
+                </div>
+                <div class="screen-item" onclick="openLightbox('./assets/screens/konnect-dp.png','Hub Departamento Pessoal (DP) — 10 Módulos incluindo KM, Reembolsos, Contratos e Férias')">
+                  <img src="./assets/screens/konnect-dp.png" alt="Hub Departamento Pessoal">
+                  <div class="screen-cap"><span>Hub DP — KM, Contratos &amp; ASO</span><span>Ampliar ↗</span></div>
+                </div>
+                <div class="screen-item" onclick="openLightbox('./assets/screens/konnect-login.png','Portal Corporativo Konnect Gestão — Acesso Seguro Multi-Área')">
+                  <img src="./assets/screens/konnect-login.png" alt="Portal Konnect Gestão">
+                  <div class="screen-cap"><span>Portal Corporativo Konnect</span><span>Ampliar ↗</span></div>
+                </div>
+                <div class="screen-item portrait" onclick="openLightbox('./assets/screens/konnect-app-campo.png','Aplicativo Mobile Konnect Campo — Presença, Roteiros e Capacitação na Ponta')">
+                  <img src="./assets/screens/konnect-app-campo.png" alt="App Mobile Konnect Campo">
+                  <div class="screen-cap"><span>App Mobile Konnect Campo</span><span>Ampliar ↗</span></div>
+                </div>
+              </div>
+            </div>
           </article>
 
           <!-- CASE 2 -->
@@ -430,6 +499,15 @@
               <span>Microsoft 365 (SharePoint / Power Automate)</span><span class="arch-arrow">→</span>
               <span>Horizon (Python / SQL / IA CRM)</span>
             </div>
+            <div class="screens-block">
+              <div class="screens-title">📸 Interface Real da Plataforma Financeira (clique para ampliar)</div>
+              <div class="screens-grid single">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/horizon-crm.png','Plataforma Interna Horizon — ERP &amp; CRM para Operações Financeiras')">
+                  <img src="./assets/screens/horizon-crm.png" alt="Interface Horizon ERP e CRM">
+                  <div class="screen-cap"><span>Horizon — ERP &amp; CRM Financeiro</span><span>Ampliar ↗</span></div>
+                </div>
+              </div>
+            </div>
           </article>
 
           <!-- CASE 4 -->
@@ -470,6 +548,15 @@
               <span>Voz em Campo</span><span class="arch-arrow">→</span>
               <span>Transcrição &amp; Estruturação por IA</span><span class="arch-arrow">→</span>
               <span>Rastreabilidade Multi-Perfil + Ofícios &amp; Relatórios PDF/Excel</span>
+            </div>
+            <div class="screens-block">
+              <div class="screens-title">📸 Interface Real — FiscWeb MG (2º Lugar Prêmio Inova Minas Gerais)</div>
+              <div class="screens-grid single">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/fiscweb-mg.png','FiscWeb MG — Plataforma de Fiscalização de Contratos Públicos (SEPLAG/MG — 2º Lugar Prêmio Inova Minas Gerais)')">
+                  <img src="./assets/screens/fiscweb-mg.png" alt="Interface FiscWeb MG Governo de Minas">
+                  <div class="screen-cap"><span>FiscWeb MG — Governo de Minas Gerais</span><span>Ampliar ↗</span></div>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -570,5 +657,22 @@
       </div>
     </div>
   </footer>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Tela ampliada">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>
