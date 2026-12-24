@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leonardo Ornelas — Portfólio de Processos, Melhoria Contínua, Automação &amp; IA</title>
-  <meta name="description" content="Metodologia ponta a ponta (Draw·io, Playbooks, Power Automate, Python, SQL e IA) e 4 cases reais em produção: Konnect ERP, OuroFit, Horizon e FiscWeb MG.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='800' font-size='28' fill='%2338bdf8'%3ELO%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <meta name="description" content="Metodologia ponta a ponta (Draw.io, Playbooks, Power Automate, Python, SQL e IA) e cases reais em produção: Konnect ERP (+290 mil linhas), OuroFit (+R$ 32 mil auditados), Horizon, DemandaPro e FiscWeb MG.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leonardovicenteornelas-cmyk.github.io/">
   <meta property="og:title" content="Leonardo Ornelas — Portfólio de Processos, Melhoria Contínua, Automação & IA">
-  <meta property="og:description" content="Metodologia ponta a ponta (Draw·io, Playbooks, Power Automate, Python, SQL e IA) e 4 cases reais em produção: Konnect ERP, OuroFit, Horizon e FiscWeb MG.">
+  <meta property="og:description" content="Metodologia ponta a ponta (Draw.io, Playbooks, Power Automate, Python, SQL e IA) e cases reais em produção: Konnect ERP (+290 mil linhas), OuroFit (+R$ 32 mil auditados), Horizon, DemandaPro e FiscWeb MG.">
   <meta property="og:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
@@ -34,6 +36,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: #060a17;
       background: radial-gradient(circle at 82% 8%, #172a4f 0%, #0b132b 42%, #060a17 100%) fixed;
       color: var(--text);
       line-height: 1.6;
@@ -111,6 +114,7 @@
     .metric-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
 
     /* SECTIONS */
+    section, #topo, article[id], div[id] { scroll-margin-top: 84px; }
     section { padding: 56px 0; border-top: 1px solid rgba(148,163,184,0.12); }
     .section-head { margin-bottom: 30px; }
     .section-head h2 {
@@ -190,6 +194,11 @@
     .screens-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
     }
+    .screens-grid.balanced-5 {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
+    }
+    .screens-grid.balanced-5 .screen-item:nth-child(-n+3) { grid-column: span 2; }
+    .screens-grid.balanced-5 .screen-item:nth-child(n+4) { grid-column: span 3; }
     .screens-grid.single { grid-template-columns: minmax(0, 520px); }
     .screen-item {
       background: rgba(6, 10, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.25);
@@ -215,6 +224,17 @@
       align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 22px; z-index: 110;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      font-size: 1.4rem; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s, border-color .15s;
+    }
+    .lightbox-close:hover { background: var(--cyan); color: #06101f; border-color: var(--cyan); }
+    .mobile-nav { display: none; }
     .lightbox-inner {
       max-width: 1120px; max-height: 90vh; display: flex; flex-direction: column; gap: 12px; align-items: center;
     }
@@ -249,12 +269,28 @@
 
     @media (max-width: 960px) {
       .metrics-grid, .flow-grid { grid-template-columns: repeat(2, 1fr); }
-      .case-cols, .grid-3, .stack-grid, .screens-grid { grid-template-columns: 1fr; }
+      .case-cols, .grid-3, .stack-grid, .screens-grid, .screens-grid.balanced-5 { grid-template-columns: 1fr; }
+      .screens-grid.balanced-5 .screen-item:nth-child(-n+3),
+      .screens-grid.balanced-5 .screen-item:nth-child(n+4) { grid-column: auto; }
       .nav-links { display: none; }
+      .mobile-nav {
+        display: flex; gap: 8px; overflow-x: auto; padding: 8px 24px 10px;
+        border-top: 1px solid rgba(148,163,184,0.12);
+        scrollbar-width: none;
+      }
+      .mobile-nav::-webkit-scrollbar { display: none; }
+      .mobile-nav a {
+        flex: 0 0 auto; font-size: 0.8rem; font-weight: 600; color: var(--muted);
+        padding: 5px 11px; border-radius: 999px;
+        background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148,163,184,0.2);
+      }
+      .mobile-nav a:hover { color: var(--cyan); border-color: var(--border-accent); }
+      section, #topo, article[id], div[id] { scroll-margin-top: 118px; }
     }
     @media (max-width: 560px) {
       .metrics-grid, .flow-grid { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 36px; }
+      .hero { padding: 36px 0 32px; }
+      .eyebrow { border-radius: 12px; font-size: 0.7rem; letter-spacing: 0.8px; line-height: 1.4; padding: 7px 12px; }
       .case-card { padding: 20px; }
     }
   </style>
@@ -271,37 +307,46 @@
       </nav>
       <a class="nav-cta" href="./Portfolio_Cases_Leonardo_Ornelas_5_Slides.pdf" target="_blank" rel="noopener">Abrir PDF (5 Slides)</a>
     </div>
+    <nav class="mobile-nav" aria-label="Navegação mobile">
+      <a href="#metodo">Metodologia</a>
+      <a href="#cases">Cases Reais</a>
+      <a href="#plano">30•60•90 Dias</a>
+      <a href="#stack">Stack Técnica</a>
+      <a href="./Curriculo_Leonardo_Ornelas_Processos_Automacao_IA.pdf" target="_blank" rel="noopener">Currículo PDF</a>
+    </nav>
   </header>
 
   <main id="topo">
     <div class="container hero">
       <div class="eyebrow">Portfólio Executivo • Processos, Melhoria Contínua, Automação &amp; IA</div>
-      <h1>Transformando Operações Manuais em <span>Sistemas Inteligentes e Escala</span></h1>
+      <h1>Transformando Operações Manuais em <span>Sistemas Inteligentes e Escaláveis</span></h1>
       <p class="hero-sub">
-        A ponte prática entre <strong>Negócios, Finanças, Operações e Engenharia de Sistemas</strong>: entro na rotina das equipes, desenho o fluxo real no <strong>Draw·io</strong>, padronizo em <strong>Playbooks</strong> e entrego automações e sistemas em produção com <strong>Power Automate, Python, SQL, Power BI e Agentes de IA</strong>.
+        A ponte prática entre <strong>Negócios, Finanças, Operações e Engenharia de Sistemas</strong>: entro na rotina das equipes, desenho o fluxo real no <strong>Draw.io</strong>, padronizo em <strong>Playbooks</strong> e entrego automações e sistemas em produção com <strong>Power Automate, Python, SQL, Power BI e Agentes de IA</strong>.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="./Portfolio_Cases_Leonardo_Ornelas_5_Slides.pdf" target="_blank" rel="noopener">📄 Apresentação Executiva (5 Slides PDF)</a>
+        <a class="btn btn-secondary" href="./Curriculo_Leonardo_Ornelas_Processos_Automacao_IA.pdf" target="_blank" rel="noopener">📑 Baixar Currículo (PDF)</a>
         <a class="btn btn-secondary" href="https://www.linkedin.com/in/leonardo-m-ornelas/" target="_blank" rel="noopener">💼 LinkedIn</a>
-        <a class="btn btn-secondary" href="https://wa.me/5531994138886?text=Ol%C3%A1%20Leonardo%2C%20vi%20seu%20portf%C3%B3lio%20executivo%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+        <a class="btn btn-secondary" href="https://github.com/leonardovicenteornelas-cmyk" target="_blank" rel="noopener">💻 GitHub</a>
+        <a class="btn btn-secondary" href="https://wa.me/5531994138886?text=Ol%C3%A1%20Leonardo%2C%20vi%20seu%20portf%C3%B3lio%20executivo%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
 
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-val">+7 Anos</div>
-          <div class="metric-lbl">Atuação no Setor Público, Mercado Financeiro e Operações Corporativas</div>
+          <div class="metric-lbl">Atuação no Setor Público (+6 anos SEPLAG), Mercado Financeiro e Operações</div>
         </div>
         <div class="metric-card">
           <div class="metric-val">2º Lugar</div>
-          <div class="metric-lbl">Prêmio Inova Minas Gerais (Projeto FiscWeb MG — SEPLAG/MG)</div>
+          <div class="metric-lbl">Prêmio Inova Minas Gerais 2020 (Projeto FiscWeb MG — SEPLAG/MG)</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">6 Áreas</div>
-          <div class="metric-lbl">Integradas em tempo real no ecossistema Konnect ERP em produção</div>
+          <div class="metric-val">+290 mil</div>
+          <div class="metric-lbl">Linhas estruturadas no Konnect ERP integrando 8 Hubs e 6 Macroáreas</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">4 Setores</div>
-          <div class="metric-lbl">Entregas comprovadas em Varejo, Finanças, Consultoria e Setor Público</div>
+          <div class="metric-val">+R$ 32 mil</div>
+          <div class="metric-lbl">Distorção oculta identificada em auditoria de +2.700 lançamentos (OuroFit)</div>
         </div>
       </div>
     </div>
@@ -318,7 +363,7 @@
             <div class="step-tag">Etapa 01 • Diagnóstico</div>
             <h3>Imersão &amp; AS-IS / TO-BE</h3>
             <p>Entrevistas com quem executa a rotina diariamente, identificação de retrabalhos e modelagem visual clara do fluxo atual e futuro.</p>
-            <div class="mini-pills"><span class="mini-pill">Draw·io</span><span class="mini-pill">BPMN</span><span class="mini-pill">Escuta Ativa</span></div>
+            <div class="mini-pills"><span class="mini-pill">Draw.io</span><span class="mini-pill">BPMN</span><span class="mini-pill">Escuta Ativa</span></div>
           </div>
           <div class="flow-card">
             <div class="step-tag">Etapa 02 • Governança</div>
@@ -328,7 +373,7 @@
           </div>
           <div class="flow-card accent">
             <div class="step-tag">Etapa 03 • Construção</div>
-            <h3>A Ferramenta Certa p/ a Dor</h3>
+            <h3>A Ferramenta Certa para a Dor</h3>
             <p>Fluxos rápidos no ecossistema Microsoft 365 ou engenharia dedicada com Python, banco relacional SQL, aplicações web e Agentes de IA.</p>
             <div class="mini-pills"><span class="mini-pill">Power Automate</span><span class="mini-pill">Python</span><span class="mini-pill">SQL / Supabase</span><span class="mini-pill">IA</span></div>
           </div>
@@ -355,10 +400,10 @@
           <article id="konnect-erp" class="case-card featured">
             <div class="case-top">
               <div>
-                <div class="step-tag">Case 01 • K. Merchandising (Varejo &amp; Trade Marketing — MG / ES)</div>
-                <h3>Da Supervisão de Campo ao Ecossistema Konnect ERP + App Palavra do Dia</h3>
+                <div class="step-tag">Case 01 • K. Merchandising (Varejo &amp; Trade Marketing — MG / ES | 07/2026 – atual)</div>
+                <h3>Da Supervisão de Campo ao Ecossistema Konnect ERP + App Mobile Konnect Campo (Palavra do Dia)</h3>
               </div>
-              <span class="case-badge">8 Hubs Integrados • 6 Macro-Áreas</span>
+              <span class="case-badge">+290 mil linhas • 8 Hubs • 6 Macroáreas</span>
             </div>
             <div class="case-cols">
               <div class="case-col">
@@ -372,30 +417,30 @@
               <div class="case-col">
                 <h4>Solução &amp; Arquitetura</h4>
                 <ul>
-                  <li>Iniciativa própria na supervisão que gerou transição convidada para <strong>Desenvolvedor de Sistemas &amp; Processos</strong>.</li>
-                  <li>Levantamento consultivo com 6 áreas: Diretoria, Financeiro, DP, Operações, Marketing e Recrutamento.</li>
-                  <li>Construção do <strong>Konnect ERP</strong> em produção e do aplicativo mobile para apoio à rotina em campo.</li>
+                  <li>Iniciativa própria na supervisão (07/2026–10/2026) que gerou transição convidada para <strong>Desenvolvedor de Sistemas &amp; Processos</strong> (10/2026–atual).</li>
+                  <li>Levantamento consultivo com 6 macroáreas: Diretoria, Financeiro, DP, Operações, Marketing e Recrutamento.</li>
+                  <li>Construção do <strong>Konnect ERP</strong> (+290 mil linhas estruturadas em SQL/Supabase) e do <strong>App Mobile Konnect Campo (Palavra do Dia)</strong>.</li>
                 </ul>
               </div>
               <div class="case-col">
                 <h4>Impacto Entregue</h4>
                 <ul>
-                  <li>Geração automatizada de <strong>remessas bancárias PIX em lote</strong> e apuração auditável de KM junto ao DP.</li>
-                  <li>Cruzamento inteligente de rotas de campo (Involves) e geração automática de Books de Marketing em PDF.</li>
-                  <li>Governança financeira multi-empresa, Kanban de vagas e dashboards executivos em tempo real.</li>
+                  <li>Eliminação de dezenas de planilhas soltas com geração automatizada de <strong>remessas PIX em lote</strong> e apuração auditável de KM no DP.</li>
+                  <li>Cruzamento inteligente de rotas de campo (Involves) e geração automática de Books de Marketing em PDF nas operações de MG e ES.</li>
+                  <li>Governança financeira multiempresa, Kanban de vagas e dashboards executivos em tempo real.</li>
                 </ul>
               </div>
             </div>
             <div class="arch-strip">
               <strong>Fluxo Arquitetural:</strong>
-              <span>Levantamento (Draw·io / ClickUp)</span><span class="arch-arrow">→</span>
+              <span>Levantamento (Draw.io / ClickUp)</span><span class="arch-arrow">→</span>
               <span>Base Relacional (SQL / PostgreSQL)</span><span class="arch-arrow">→</span>
               <span>Aplicação Web &amp; Mobile (Python / Web)</span><span class="arch-arrow">→</span>
               <span>Saídas Corporativas (PIX / PDF / Excel / BI)</span>
             </div>
             <div class="screens-block">
               <div class="screens-title">📸 Telas Reais do Ecossistema em Produção (clique para ampliar)</div>
-              <div class="screens-grid">
+              <div class="screens-grid balanced-5">
                 <div class="screen-item" onclick="openLightbox('./assets/screens/konnect-hubs.png','Konnect ERP — Arquitetura Modular com 8 Hubs Corporativos Integrados')">
                   <img src="./assets/screens/konnect-hubs.png" alt="Konnect ERP 8 Hubs">
                   <div class="screen-cap"><span>8 Hubs &amp; Módulos Integrados</span><span>Ampliar ↗</span></div>
@@ -424,31 +469,31 @@
           <article id="ourofit" class="case-card">
             <div class="case-top">
               <div>
-                <div class="step-tag">Case 02 • Consultoria Empresarial &amp; Setor Fitness</div>
-                <h3>Projeto OuroFit — Auditoria Financeira, Processos &amp; Gestão para Academias</h3>
+                <div class="step-tag">Case 02 • Consultoria Empresarial &amp; Setor Fitness (08/2026 – atual)</div>
+                <h3>Projeto OuroFit — Auditoria Financeira, Processos &amp; ERP para Academias</h3>
               </div>
-              <span class="case-badge">Auditoria Financeira • Conciliação &amp; ERP</span>
+              <span class="case-badge">+2.700 Lançamentos • +R$ 32 mil Auditados</span>
             </div>
             <div class="case-cols">
               <div class="case-col">
                 <h4>Cenário Anterior (Dor)</h4>
                 <ul>
-                  <li>Fluxo de caixa mantido em planilha legada complexa que não acompanhava o crescimento da operação.</li>
-                  <li>Receitas fragmentadas entre adquirentes e convênios (Stone, Nextfit, Gympass e Totalpass) dificultavam a leitura real de margem.</li>
+                  <li>Fluxo de caixa mantido em planilha legada complexa com <strong>34 categorias</strong> sem rastreabilidade confiável.</li>
+                  <li>Receitas fragmentadas entre adquirentes e convênios (Stone, Nextfit, Gympass e Totalpass) distorciam a leitura real de margem.</li>
                 </ul>
               </div>
               <div class="case-col">
                 <h4>Solução &amp; Arquitetura</h4>
                 <ul>
-                  <li>Auditoria completa da base financeira histórica com revisão de fórmulas, plano de contas e regras de classificação.</li>
-                  <li>Redesenho das rotinas gerenciais e modelagem de sistema financeiro enxuto focado em leitura rápida para a diretoria.</li>
+                  <li>Auditoria profunda de <strong>+2.700 lançamentos financeiros e 34 categorias</strong> com revisão de fórmulas e plano de contas.</li>
+                  <li>Redesenho das rotinas gerenciais e modelagem de ERP financeiro enxuto focado na <strong>Regra dos 5 Segundos</strong> para a diretoria.</li>
                 </ul>
               </div>
               <div class="case-col">
                 <h4>Impacto Entregue</h4>
                 <ul>
-                  <li>Identificação e correção de inconsistências de fórmula em planilha legada que distorciam o resultado gerencial acumulado.</li>
-                  <li>Conciliação estruturada entre recebíveis e convênios, gerando base confiável para decisão financeira.</li>
+                  <li>Identificação e correção de <strong>distorção oculta superior a R$ 32 mil</strong> em fórmula legada que comprometia o resultado acumulado.</li>
+                  <li>Conciliação estruturada entre <strong>Stone, Nextfit, Gympass e Totalpass</strong>, eliminando discrepâncias no fechamento mensal.</li>
                 </ul>
               </div>
             </div>
@@ -456,7 +501,16 @@
               <strong>Fluxo Arquitetural:</strong>
               <span>Extratos (Stone / Nextfit / Gympass / Totalpass)</span><span class="arch-arrow">→</span>
               <span>Auditoria &amp; Regras (Python / SQL)</span><span class="arch-arrow">→</span>
-              <span>Gestão Financeira Estruturada</span>
+              <span>ERP Financeiro Estruturado</span>
+            </div>
+            <div class="screens-block">
+              <div class="screens-title">📸 Interface Real — Plataforma de Performance Financeira (clique para ampliar)</div>
+              <div class="screens-grid single">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/ourofit-falcon.png','Plataforma de Performance Financeira — Auditoria, Conciliação e Gestão de Fluxo de Caixa')">
+                  <img src="./assets/screens/ourofit-falcon.png" alt="Interface Plataforma Performance Financeira">
+                  <div class="screen-cap"><span>Plataforma de Performance Financeira</span><span>Ampliar ↗</span></div>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -464,23 +518,23 @@
           <article id="horizon" class="case-card">
             <div class="case-top">
               <div>
-                <div class="step-tag">Case 03 • Hunter Investimentos (Vinculada ao BTG Pactual)</div>
+                <div class="step-tag">Case 03 • Hunter Investimentos — Vinculada ao BTG Pactual (01/2026 – 07/2026)</div>
                 <h3>Sistema Horizon — Padronização de Processos, Finanças &amp; CRM com IA</h3>
               </div>
-              <span class="case-badge">Draw·io • Power Automate • Python • IA</span>
+              <span class="case-badge">Draw.io • Power Automate • Python • IA</span>
             </div>
             <div class="case-cols">
               <div class="case-col">
                 <h4>Cenário Anterior (Dor)</h4>
                 <ul>
-                  <li>Fluxos entre Comercial, Financeiro, Planejamento, Marketing e Assessoria sem mapa visual único.</li>
+                  <li>Fluxos entre 5 áreas (Comercial, Financeiro, Planejamento, Marketing e Assessoria) sem mapa visual único.</li>
                   <li>Controles dispersos de vencimento de contratos, conciliação de ativos e registros manuais de CRM.</li>
                 </ul>
               </div>
               <div class="case-col">
                 <h4>Solução &amp; Arquitetura</h4>
                 <ul>
-                  <li>Mapeamento ponta a ponta no <strong>Draw·io</strong>, criação de <strong>Playbooks</strong> e organização no SharePoint/OneDrive/Power Automate.</li>
+                  <li>Mapeamento ponta a ponta no <strong>Draw.io</strong>, criação de <strong>Playbooks</strong> e organização no SharePoint/OneDrive/Power Automate.</li>
                   <li>Desenvolvimento do sistema interno <strong>Horizon</strong> com <strong>Python, SQL e Inteligência Artificial</strong>.</li>
                 </ul>
               </div>
@@ -488,13 +542,13 @@
                 <h4>Impacto Entregue</h4>
                 <ul>
                   <li>Visão consolidada de <strong>DRE, DFC e projeções patrimoniais</strong> + alertas automáticos de renovação de contratos.</li>
-                  <li>Integração WhatsApp/CRM gerando resumos inteligentes de atendimentos para ganho de produtividade.</li>
+                  <li>Integração WhatsApp/CRM gerando resumos inteligentes de atendimentos e eliminando lançamentos manuais repetitivos.</li>
                 </ul>
               </div>
             </div>
             <div class="arch-strip">
               <strong>Fluxo Arquitetural:</strong>
-              <span>Processos (Draw·io / Playbooks)</span><span class="arch-arrow">→</span>
+              <span>Processos (Draw.io / Playbooks)</span><span class="arch-arrow">→</span>
               <span>Microsoft 365 (SharePoint / Power Automate)</span><span class="arch-arrow">→</span>
               <span>Horizon (Python / SQL / IA CRM)</span>
             </div>
@@ -514,7 +568,7 @@
             <div id="fiscweb"></div>
             <div class="case-top">
               <div>
-                <div class="step-tag">Case 04 • Inovação Pública (SEPLAG/MG) &amp; Plataforma IA</div>
+                <div class="step-tag">Case 04 • Inovação Pública (SEPLAG/MG 06/2019–01/2026) &amp; DemandaPro (03/2026–08/2026)</div>
                 <h3>DemandaPro (Gestão com Transcrição por IA) &amp; FiscWeb MG (Prêmio Inova MG)</h3>
               </div>
               <span class="case-badge">2º Lugar Estadual • IA de Voz</span>
@@ -530,7 +584,7 @@
               <div class="case-col">
                 <h4>DemandaPro (Plataforma IA)</h4>
                 <ul>
-                  <li>Software web multi-perfil (Chefe de Gabinete, Assessor Interno e Assessor de Campo) para rastreabilidade ponta a ponta.</li>
+                  <li>Software web multiperfil (Chefe de Gabinete, Assessor Interno e Assessor de Campo) para rastreabilidade ponta a ponta.</li>
                   <li>Transcrição automática de áudio/voz captado em campo com IA transformando relato falado em demanda estruturada.</li>
                 </ul>
               </div>
@@ -546,7 +600,7 @@
               <strong>Entregas de Destaque:</strong>
               <span>Voz em Campo</span><span class="arch-arrow">→</span>
               <span>Transcrição &amp; Estruturação por IA</span><span class="arch-arrow">→</span>
-              <span>Rastreabilidade Multi-Perfil + Ofícios &amp; Relatórios PDF/Excel</span>
+              <span>Rastreabilidade Multiperfil + Ofícios &amp; Relatórios PDF/Excel</span>
             </div>
             <div class="screens-block">
               <div class="screens-title">📸 Interface Real — FiscWeb MG (2º Lugar Prêmio Inova Minas Gerais)</div>
@@ -572,7 +626,7 @@
           <div class="flow-card">
             <div class="step-tag">Primeiros 30 Dias</div>
             <h3>Imersão &amp; Quick Wins</h3>
-            <p>Escuta ativa com lideranças e operadores, mapeamento AS-IS no Draw·io dos gargalos críticos e primeiras automações rápidas (Power Automate / SharePoint / scripts Python).</p>
+            <p>Escuta ativa com lideranças e operadores, mapeamento AS-IS no Draw.io dos gargalos críticos e primeiras automações rápidas (Power Automate / SharePoint / scripts Python).</p>
           </div>
           <div class="flow-card accent">
             <div class="step-tag">60 Dias</div>
@@ -599,7 +653,7 @@
             <h3>Processos, Melhoria Contínua &amp; Gestão</h3>
             <div class="tag-list">
               <span class="tag">Mapeamento AS-IS / TO-BE</span>
-              <span class="tag">Draw·io / BPMN</span>
+              <span class="tag">Draw.io / BPMN</span>
               <span class="tag">Playbooks &amp; POPs</span>
               <span class="tag">Melhoria Contínua</span>
               <span class="tag">Levantamento de Requisitos</span>
@@ -649,14 +703,17 @@
       <div><strong>Leonardo Ornelas</strong> • Belo Horizonte, MG (Presencial, Híbrido ou Remoto)</div>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/leonardo-m-ornelas/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/leonardovicenteornelas-cmyk" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:leonardovicenteornelas@yahoo.com.br">E-mail</a>
         <a href="https://wa.me/5531994138886" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="./Curriculo_Leonardo_Ornelas_Processos_Automacao_IA.pdf" target="_blank" rel="noopener">Currículo PDF</a>
         <a href="./Portfolio_Cases_Leonardo_Ornelas_5_Slides.pdf" target="_blank" rel="noopener">Portfólio PDF</a>
       </div>
     </div>
   </footer>
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <div class="lightbox-inner">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem" onclick="closeLightbox()">×</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
       <img id="lightbox-img" src="" alt="Tela ampliada">
       <div id="lightbox-caption" class="lightbox-caption"></div>
     </div>
