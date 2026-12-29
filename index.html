@@ -11,13 +11,13 @@
   <meta property="og:url" content="https://leonardovicenteornelas-cmyk.github.io/">
   <meta property="og:title" content="Leonardo Ornelas — Portfólio de Processos, Melhoria Contínua, Automação & IA">
   <meta property="og:description" content="Metodologia ponta a ponta (Draw.io, Playbooks, Power Automate, Python, SQL e IA) e cases reais em produção: Konnect ERP (8 hubs e 6 macroáreas), OuroFit, Horizon, DemandaPro e FiscWeb MG.">
-  <meta property="og:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-preview.png?v=2">
+  <meta property="og:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-portfolio-hero-v3.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Leonardo Ornelas — Processos, Melhoria Contínua, Automação & IA">
   <meta name="twitter:description" content="Da análise do processo na ponta à entrega de automações e sistemas corporativos em produção.">
-  <meta name="twitter:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-preview.png?v=2">
+  <meta name="twitter:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-portfolio-hero-v3.png?v=3">
   <style>
     :root {
       --bg: #060a17;
@@ -200,6 +200,7 @@
     .screens-grid.balanced-5 .screen-item:nth-child(-n+3) { grid-column: span 2; }
     .screens-grid.balanced-5 .screen-item:nth-child(n+4) { grid-column: span 3; }
     .screens-grid.single { grid-template-columns: minmax(0, 520px); }
+    .screens-grid.two { grid-template-columns: repeat(2, 1fr); }
     .screen-item {
       background: rgba(6, 10, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 12px; overflow: hidden; cursor: zoom-in;
@@ -269,7 +270,7 @@
 
     @media (max-width: 960px) {
       .metrics-grid, .flow-grid { grid-template-columns: repeat(2, 1fr); }
-      .case-cols, .grid-3, .stack-grid, .screens-grid, .screens-grid.balanced-5 { grid-template-columns: 1fr; }
+      .case-cols, .grid-3, .stack-grid, .screens-grid, .screens-grid.two, .screens-grid.balanced-5 { grid-template-columns: 1fr; }
       .screens-grid.balanced-5 .screen-item:nth-child(-n+3),
       .screens-grid.balanced-5 .screen-item:nth-child(n+4) { grid-column: auto; }
       .nav-links { display: none; }
@@ -504,11 +505,15 @@
               <span>ERP Financeiro Estruturado</span>
             </div>
             <div class="screens-block">
-              <div class="screens-title">📸 Interface Real — Plataforma de Performance Financeira (clique para ampliar)</div>
-              <div class="screens-grid single">
-                <div class="screen-item" onclick="openLightbox('./assets/screens/ourofit-falcon.png','Plataforma de Performance Financeira — Auditoria, Conciliação e Gestão de Fluxo de Caixa')">
-                  <img src="./assets/screens/ourofit-falcon.png" alt="Interface Plataforma Performance Financeira">
-                  <div class="screen-cap"><span>Plataforma de Performance Financeira</span><span>Ampliar ↗</span></div>
+              <div class="screens-title">📸 Visão Funcional &amp; Portal do Sistema (clique para ampliar)</div>
+              <div class="screens-grid two">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/ourofit-painel-conciliacao.png','Projeto OuroFit — Painel Executivo de Conciliação Multi-Adquirente e DRE (Regra dos 5 Segundos)')">
+                  <img src="./assets/screens/ourofit-painel-conciliacao.png" alt="Painel Conciliação e DRE OuroFit">
+                  <div class="screen-cap"><span>Painel de Conciliação &amp; DRE (5s)</span><span>Ampliar ↗</span></div>
+                </div>
+                <div class="screen-item" onclick="openLightbox('./assets/screens/ourofit-falcon.png','Plataforma de Performance Financeira — Acesso Corporativo')">
+                  <img src="./assets/screens/ourofit-falcon.png" alt="Portal Performance Financeira">
+                  <div class="screen-cap"><span>Portal Performance Financeira</span><span>Ampliar ↗</span></div>
                 </div>
               </div>
             </div>
@@ -553,11 +558,15 @@
               <span>Horizon (Python / SQL / IA CRM)</span>
             </div>
             <div class="screens-block">
-              <div class="screens-title">📸 Interface Real da Plataforma Financeira (clique para ampliar)</div>
-              <div class="screens-grid single">
-                <div class="screen-item" onclick="openLightbox('./assets/screens/horizon-crm.png','Plataforma Interna Horizon — ERP &amp; CRM para Operações Financeiras')">
-                  <img src="./assets/screens/horizon-crm.png" alt="Interface Horizon ERP e CRM">
-                  <div class="screen-cap"><span>Horizon — ERP &amp; CRM Financeiro</span><span>Ampliar ↗</span></div>
+              <div class="screens-title">📸 Visão Funcional DRE/IA &amp; Portal da Plataforma (clique para ampliar)</div>
+              <div class="screens-grid two">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/horizon-painel-dre-ia.png','Plataforma Horizon — DRE/DFC Consolidado, Radar de Contratos e Copiloto CRM com IA')">
+                  <img src="./assets/screens/horizon-painel-dre-ia.png" alt="Painel Horizon DRE e Copiloto CRM IA">
+                  <div class="screen-cap"><span>Painel DRE, Contratos &amp; Copiloto IA</span><span>Ampliar ↗</span></div>
+                </div>
+                <div class="screen-item" onclick="openLightbox('./assets/screens/horizon-crm.png','Plataforma Interna Horizon — Portal de Acesso')">
+                  <img src="./assets/screens/horizon-crm.png" alt="Portal Horizon ERP e CRM">
+                  <div class="screen-cap"><span>Portal Corporativo Horizon</span><span>Ampliar ↗</span></div>
                 </div>
               </div>
             </div>
@@ -603,8 +612,12 @@
               <span>Rastreabilidade Multiperfil + Ofícios &amp; Relatórios PDF/Excel</span>
             </div>
             <div class="screens-block">
-              <div class="screens-title">📸 Interface Real — FiscWeb MG (2º Lugar Prêmio Inova Minas Gerais)</div>
-              <div class="screens-grid single">
+              <div class="screens-title">📸 Interfaces — DemandaPro (Voz por IA) &amp; FiscWeb MG (Prêmio Inova MG)</div>
+              <div class="screens-grid two">
+                <div class="screen-item" onclick="openLightbox('./assets/screens/demandapro-painel-voz-ia.png','DemandaPro — Captura de Áudio em Campo, Transcrição por IA, Kanban Multiperfil e Minutas em PDF')">
+                  <img src="./assets/screens/demandapro-painel-voz-ia.png" alt="Painel DemandaPro Voz por IA e Kanban">
+                  <div class="screen-cap"><span>DemandaPro — Transcrição IA &amp; Kanban</span><span>Ampliar ↗</span></div>
+                </div>
                 <div class="screen-item" onclick="openLightbox('./assets/screens/fiscweb-mg.png','FiscWeb MG — Plataforma de Fiscalização de Contratos Públicos (SEPLAG/MG — 2º Lugar Prêmio Inova Minas Gerais)')">
                   <img src="./assets/screens/fiscweb-mg.png" alt="Interface FiscWeb MG Governo de Minas">
                   <div class="screen-cap"><span>FiscWeb MG — Governo de Minas Gerais</span><span>Ampliar ↗</span></div>
