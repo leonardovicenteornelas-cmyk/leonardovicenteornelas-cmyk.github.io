@@ -3,240 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leonardo Ornelas · Menos planilha, menos retrabalho</title>
-<meta name="description" content="Sou analista de processos. Na prática, troco planilha e trabalho manual por sistemas simples que economizam tempo e evitam erro.">
+<title>Leonardo Ornelas · Processos, Melhoria Contínua e Automação</title>
+<meta name="description" content="Analista de Processos, Melhoria Contínua e Automação. Transformo rotinas manuais e planilhas em fluxos claros e sistemas integrados.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://leonardovicenteornelas-cmyk.github.io/?v=6">
-<meta property="og:title" content="Leonardo Ornelas · Menos planilha, menos retrabalho">
-<meta property="og:description" content="Sou analista de processos. Troco planilha e trabalho manual por sistemas simples. Veja casos reais.">
-<meta property="og:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-portfolio-v6.png?v=6">
+<meta property="og:url" content="https://leonardovicenteornelas-cmyk.github.io/?v=7">
+<meta property="og:title" content="Leonardo Ornelas · Processos, Melhoria Contínua e Automação">
+<meta property="og:description" content="Transformo rotinas manuais e planilhas em fluxos claros e sistemas integrados. Veja casos reais em operação.">
+<meta property="og:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-portfolio-v7.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-portfolio-v6.png?v=6">
+<meta name="twitter:image" content="https://leonardovicenteornelas-cmyk.github.io/assets/og-portfolio-v7.png?v=7">
 <link rel="icon" href="./assets/foto.jpg">
 <style>
-:root{--bg:#F7F3EC;--ink:#14213D;--muted:#5B6475;--teal:#0F766E;--teal-soft:#D7EEEA;--coral:#E8613C;--coral-soft:#FBE3DA;--card:#fff;--line:#E6DFD3}
+:root{
+  --navy-deep:#06101F;
+  --navy:#0B1D36;
+  --navy-mid:#122B4D;
+  --cyan:#38BDF8;
+  --blue:#0284C7;
+  --blue-soft:#E0F2FE;
+  --bg:#F4F7FB;
+  --ink:#0F172A;
+  --muted:#475569;
+  --card:#FFFFFF;
+  --line:#DCE4EE;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:18px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.58;font-size:17.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;background:rgba(247,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-nav .brand{font-weight:800;font-size:19px;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(6,16,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(56,189,248,.16);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+nav .brand{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.2px;color:#fff}
+nav .brand span{color:var(--cyan)}
 nav .links{display:flex;gap:22px;align-items:center}
-nav .links a{text-decoration:none;color:var(--muted);font-size:16px}
-nav .links a:hover{color:var(--ink)}
-nav .links a.btn-main,nav .links a.btn-main:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,33,61,.12)}
-.btn-main{background:var(--teal);color:#fff}
-.btn-alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn-sm{padding:9px 18px;font-size:15px}
-.hero{padding:72px 0 56px}
-.hero .grid{display:grid;grid-template-columns:1.4fr .8fr;gap:48px;align-items:center}
-.hello{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:600;padding:8px 18px;border-radius:999px;font-size:16px}
-h1{font-size:50px;line-height:1.1;letter-spacing:-1.2px;font-weight:800;margin:20px 0 18px}
-h1 em{font-style:normal;color:var(--coral)}
-.lead{font-size:21px;color:var(--muted);max-width:600px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.photo{width:100%;max-width:340px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:8px solid #fff;box-shadow:0 20px 50px rgba(20,33,61,.15);justify-self:center}
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.num{background:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 4px 18px rgba(20,33,61,.05)}
-.num b{display:block;font-size:30px;font-weight:800;color:var(--teal);line-height:1.1;margin-bottom:4px}
-.num.hot b{color:var(--coral)}
-.num span{font-size:15px;color:var(--muted)}
+nav .links a{text-decoration:none;color:#CBD5E1;font-size:15.5px;font-weight:500}
+nav .links a:hover{color:#fff}
+nav .links a.btn-nav{background:var(--blue);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700}
+nav .links a.btn-nav:hover{background:#0369A1}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 680px 380px at 78% 42%, rgba(14,165,233,.24) 0%, rgba(11,29,54,0) 75%),
+    linear-gradient(115deg, #050D1A 0%, #09192F 42%, #0D2442 75%, #07162B 100%);
+  color:#fff;
+  padding:74px 0 64px;
+}
+.hero::before{
+  content:"";position:absolute;left:-300px;top:-120px;width:2000px;height:240px;
+  transform:rotate(-15deg);
+  background:linear-gradient(180deg, rgba(56,189,248,0) 0%, rgba(56,189,248,.07) 50%, rgba(56,189,248,0) 100%);
+  pointer-events:none;
+}
+.hero .grid{display:grid;grid-template-columns:1.42fr .78fr;gap:46px;align-items:center;position:relative;z-index:2}
+.pill-top{display:inline-block;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#7DD3FC;font-weight:700;padding:7px 16px;border-radius:999px;font-size:14.5px;letter-spacing:.4px}
+h1{font-size:44px;line-height:1.13;letter-spacing:-.9px;font-weight:800;margin:18px 0 16px;color:#fff}
+h1 em{font-style:normal;color:var(--cyan)}
+.lead{font-size:19.5px;color:#CBD5E1;max-width:630px;line-height:1.52}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(2,8,20,.25)}
+.btn-main{background:var(--cyan);color:#06101F}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(203,213,225,.28)}
+.photo{width:100%;max-width:310px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid rgba(56,189,248,.35);box-shadow:0 24px 56px rgba(2,6,18,.55);justify-self:center}
+
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px;position:relative;z-index:2}
+.num{background:rgba(15,32,60,.78);border:1px solid rgba(56,189,248,.2);border-radius:18px;padding:22px 20px}
+.num b{display:block;font-size:29px;font-weight:800;color:var(--cyan);line-height:1.12;margin-bottom:6px}
+.num span{font-size:14.8px;color:#CBD5E1;display:block;line-height:1.38}
+
 section{padding:64px 0}
-.kicker{color:var(--coral);font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase}
-h2{font-size:38px;letter-spacing:-.8px;line-height:1.15;margin:8px 0 14px}
-.intro{color:var(--muted);font-size:19px;max-width:680px}
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
-.ab div{border-radius:22px;padding:28px}
-.ab .antes{background:#ECE6DC}
-.ab .depois{background:var(--teal);color:#fff}
-.ab h3{font-size:15px;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin-bottom:12px}
-.ab li{list-style:none;margin:8px 0;font-size:18px}
-.ab .antes li::before{content:"✕  ";color:#B4533A;font-weight:800}
-.ab .depois li::before{content:"✓  ";color:#9FF0D9;font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
-.step{background:#fff;border-radius:22px;padding:30px;box-shadow:0 4px 18px rgba(20,33,61,.05)}
-.step .n{width:52px;height:52px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.step h3{font-size:24px;margin-bottom:6px}
-.step p{color:var(--muted);font-size:17px}
-.case{background:#fff;border-radius:26px;padding:36px;margin-top:28px;box-shadow:0 4px 18px rgba(20,33,61,.05);scroll-margin-top:84px}
-.case .tag{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
-.case h3{font-size:30px;line-height:1.2;letter-spacing:-.5px;margin:14px 0 20px}
-.case .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.case .cols h4{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--coral);margin-bottom:6px}
-.case .cols p{font-size:17px;color:var(--ink)}
-.case .shot{margin-top:24px;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block;max-height:340px}
+.kicker{color:var(--blue);font-weight:800;font-size:13.5px;letter-spacing:1.4px;text-transform:uppercase}
+h2{font-size:35px;letter-spacing:-.6px;line-height:1.16;margin:8px 0 12px;color:var(--navy-deep)}
+.intro{color:var(--muted);font-size:18.5px;max-width:720px}
+
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.ab div{border-radius:20px;padding:28px 30px}
+.ab .antes{background:#E8EEF6;border:1px solid var(--line)}
+.ab .depois{background:var(--navy);color:#fff;box-shadow:0 12px 30px rgba(6,16,31,.12)}
+.ab h3{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px;font-weight:800}
+.ab .antes h3{color:#475569}
+.ab .depois h3{color:var(--cyan)}
+.ab li{list-style:none;margin:10px 0;font-size:17.5px}
+.ab .antes li::before{content:"✕  ";color:#64748B;font-weight:800}
+.ab .depois li::before{content:"✓  ";color:var(--cyan);font-weight:800}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.step .n{width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--cyan);font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:8px;color:var(--navy-deep)}
+.step p{color:var(--muted);font-size:16.5px}
+
+.case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;margin-top:26px;box-shadow:0 6px 22px rgba(15,23,42,.04);scroll-margin-top:86px}
+.case .tag{display:inline-block;background:var(--blue-soft);color:#0369A1;font-weight:700;font-size:13.5px;padding:6px 14px;border-radius:999px}
+.case h3{font-size:27px;line-height:1.22;letter-spacing:-.4px;margin:14px 0 20px;color:var(--navy-deep)}
+.case .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.case .cols h4{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;color:var(--blue);margin-bottom:6px;font-weight:800}
+.case .cols p{font-size:16.5px;color:var(--ink)}
+.case .shot{margin-top:24px;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block;max-height:360px}
 .case .shot img{width:100%;display:block;object-fit:cover;object-position:top}
-details{margin-top:18px;color:var(--muted);font-size:16px}
-details summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details{margin-top:18px;color:var(--muted);font-size:15.5px;background:#F8FAFC;padding:12px 16px;border-radius:12px;border:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
 details p{margin-top:8px}
-.timeline{margin-top:28px;border-left:3px solid var(--line);padding-left:28px}
-.tl{position:relative;margin-bottom:28px}
-.tl::before{content:"";position:absolute;left:-37px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--coral);border:3px solid var(--bg)}
-.tl small{color:var(--muted);font-weight:600}
-.tl h3{font-size:21px;margin:2px 0}
-.tl p{color:var(--muted);font-size:17px}
-.contact{background:var(--ink);color:#fff;border-radius:30px;padding:56px 40px;text-align:center}
+
+.timeline{margin-top:28px;border-left:3px solid #CBD5E1;padding-left:28px}
+.tl{position:relative;margin-bottom:26px}
+.tl::before{content:"";position:absolute;left:-37px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+.tl small{color:var(--blue);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.tl h3{font-size:20.5px;margin:3px 0 4px;color:var(--navy-deep)}
+.tl p{color:var(--muted);font-size:16.5px}
+
+.contact{
+  background:linear-gradient(115deg, #06101F 0%, #0D2442 100%);
+  color:#fff;border-radius:26px;padding:52px 38px;text-align:center;
+  border:1px solid rgba(56,189,248,.22);
+}
 .contact h2{color:#fff}
-.contact p{color:#C9D1E0;font-size:19px;max-width:560px;margin:0 auto}
+.contact p{color:#CBD5E1;font-size:18.5px;max-width:600px;margin:0 auto}
 .contact .cta{justify-content:center}
-.contact .btn-alt{background:transparent;color:#fff;border-color:#3A4766}
-.tech{margin-top:40px;padding:24px;border:1.5px dashed var(--line);border-radius:18px;color:var(--muted);font-size:16px}
-footer{padding:36px 0 48px;color:var(--muted);font-size:15px;text-align:center}
+.tech{margin-top:32px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:15.5px}
+.tech b{color:var(--navy-deep)}
+footer{padding:32px 0 44px;color:var(--muted);font-size:14.5px;text-align:center}
+
 @media(max-width:820px){
   nav .links a.hide{display:none}
-  .hero{padding:40px 0}
-  .hero .grid{grid-template-columns:1fr;gap:28px}
-  .photo{max-width:200px;order:-1}
-  h1{font-size:35px}
-  .lead{font-size:19px}
+  .hero{padding:44px 0 48px}
+  .hero .grid{grid-template-columns:1fr;gap:26px}
+  .photo{max-width:190px;order:-1}
+  h1{font-size:32px}
+  .lead{font-size:17.5px}
   .numbers{grid-template-columns:1fr 1fr}
-  h2{font-size:30px}
+  h2{font-size:28px}
   .ab,.steps,.case .cols{grid-template-columns:1fr}
-  .case{padding:26px}
-  .case h3{font-size:25px}
-  .contact{padding:40px 22px}
+  .case{padding:24px}
+  .case h3{font-size:23px}
+  .contact{padding:38px 20px}
 }
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#topo">Leonardo Ornelas</a>
+  <a class="brand" href="#topo">Leonardo <span>Ornelas</span></a>
   <div class="links">
-    <a class="hide" href="#como">Como eu trabalho</a>
+    <a class="hide" href="#como">Método</a>
     <a class="hide" href="#casos">Casos reais</a>
-    <a class="hide" href="#historia">Minha história</a>
-    <a class="btn btn-main btn-sm" href="#contato">Contato</a>
+    <a class="hide" href="#historia">Trajetória</a>
+    <a class="hide" href="./Curriculo_Leonardo_Ornelas.pdf" target="_blank">Currículo PDF</a>
+    <a class="btn-nav" href="#contato">Contato</a>
   </div>
 </div></nav>
 
 <header class="hero" id="topo"><div class="wrap">
   <div class="grid">
     <div>
-      <span class="hello">Olá, eu sou o Leonardo 👋</span>
-      <h1>Sou analista de processos. Na prática, troco planilha e trabalho manual por <em>sistemas simples</em>.</h1>
-      <p class="lead">Converso com quem faz o serviço no dia a dia, entendo onde está travando e crio uma solução que faz a parte chata sozinha. A equipe ganha tempo e erra menos.</p>
+      <span class="pill-top">Processos · Melhoria Contínua · Automação &amp; IA · BH/MG</span>
+      <h1>Transformo rotinas manuais e planilhas em <em>fluxos claros e sistemas integrados</em>.</h1>
+      <p class="lead">Mais de 7 anos atuando perto de quem executa o trabalho no setor público, no mercado financeiro e no varejo: escuto a operação, organizo o processo e desenvolvo a solução que reduz erros e dá visibilidade para a gestão.</p>
       <div class="cta">
         <a class="btn btn-main" href="#casos">Ver casos reais</a>
-        <a class="btn btn-alt" href="https://wa.me/5531994138886" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="./Curriculo_Leonardo_Ornelas.pdf" target="_blank">Baixar Currículo (PDF)</a>
+        <a class="btn btn-ghost" href="./Portfolio_Cases_Leonardo_Ornelas_5_Slides.pdf" target="_blank">Apresentação (5 slides)</a>
       </div>
     </div>
-    <img class="photo" src="./assets/foto.jpg" alt="Foto de Leonardo Ornelas">
+    <img class="photo" src="./assets/foto.jpg" alt="Leonardo Ornelas">
   </div>
   <div class="numbers">
-    <div class="num"><b>+7 anos</b><span>resolvendo problemas em empresas e no governo</span></div>
-    <div class="num hot"><b>2º lugar</b><span>Prêmio Inova Minas Gerais 2020 (FiscWeb MG)</span></div>
-    <div class="num"><b>+10x</b><span>mais fiscalizações feitas após automatizar o processo</span></div>
-    <div class="num"><b>Empresa toda</b><span>usando hoje o sistema criado na K. Merchandising</span></div>
+    <div class="num"><b>+7 anos</b><span>em gestão de contratos, finanças, processos e sistemas</span></div>
+    <div class="num"><b>2º lugar</b><span>Prêmio Inova Minas Gerais 2020 (Projeto FiscWeb MG)</span></div>
+    <div class="num"><b>+10x</b><span>mais fiscalizações entregues após automatizar o processo</span></div>
+    <div class="num"><b>Empresa toda</b><span>operando hoje no sistema Konnect criado na K. Merchandising</span></div>
   </div>
 </div></header>
 
 <section><div class="wrap">
-  <span class="kicker">Explicando sem complicar</span>
-  <h2>Como fica o dia a dia depois</h2>
-  <p class="intro">Toda empresa tem gente boa perdendo horas copiando número de um lugar pro outro e conferindo se não errou. É esse tempo que eu devolvo.</p>
+  <span class="kicker">Impacto na prática</span>
+  <h2>O que muda na rotina da operação</h2>
+  <p class="intro">Em quase toda empresa há equipes qualificadas perdendo horas com conferência manual e planilhas soltas. Meu foco é devolver esse tempo com processos simples e confiáveis.</p>
   <div class="ab">
-    <div class="antes"><h3>Antes</h3><ul><li>Planilhas espalhadas, cada uma de um jeito</li><li>Horas perdidas conferindo informação na mão</li><li>Erro pequeno que vira problema grande</li><li>Informação só na cabeça de uma pessoa</li></ul></div>
-    <div class="depois"><h3>Depois</h3><ul><li>Tudo organizado num lugar só</li><li>O sistema faz o controle e avisa o que importa</li><li>Menos erro e indicadores claros para a gestão</li><li>Qualquer pessoa da equipe consegue usar</li></ul></div>
+    <div class="antes"><h3>Cenário anterior</h3><ul><li>Planilhas isoladas em cada área, sem padrão único</li><li>Horas gastas conferindo dados manualmente</li><li>Risco constante de retrabalho e divergência</li><li>Falta de indicadores rápidos para tomada de decisão</li></ul></div>
+    <div class="depois"><h3>Após a estruturação</h3><ul><li>Fluxo integrado em uma única base confiável</li><li>Validações automáticas que previnem erros na entrada</li><li>Indicadores claros e atualizados para a gestão</li><li>Ferramenta intuitiva que a equipe adota desde o 1º dia</li></ul></div>
   </div>
 </div></section>
 
-<section id="como"><div class="wrap">
-  <span class="kicker">Meu jeito de trabalhar</span>
-  <h2>Primeiro eu escuto. Depois eu crio.</h2>
-  <p class="intro">Automatizar uma bagunça só deixa a bagunça mais rápida. Por isso a ordem importa.</p>
+<section id="como" style="padding-top:12px"><div class="wrap">
+  <span class="kicker">Método de trabalho</span>
+  <h2>Escutar a ponta antes de construir</h2>
+  <p class="intro">Automatizar um processo confuso apenas acelera o retrabalho. Por isso sigo sempre três etapas claras.</p>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Escuto</h3><p>Sento do lado de quem faz o trabalho e pergunto: onde trava? O que você faz duas vezes? Do que tem medo de errar?</p></div>
-    <div class="step"><div class="n">2</div><h3>Desenho</h3><p>Coloco o passo a passo no papel, do jeito que acontece de verdade, e tiro o que não precisa existir.</p></div>
-    <div class="step"><div class="n">3</div><h3>Automatizo</h3><p>Só então entra a tecnologia. Às vezes uma automação pequena resolve. Às vezes precisa de um sistema completo.</p></div>
+    <div class="step"><div class="n">1</div><h3>Escuto quem executa</h3><p>Sento ao lado das áreas envolvidas para entender onde a rotina trava, quais etapas se repetem e onde ocorrem falhas.</p></div>
+    <div class="step"><div class="n">2</div><h3>Organizo o fluxo</h3><p>Desenho o passo a passo real do processo, elimino etapas desnecessárias e defino regras claras entre os setores.</p></div>
+    <div class="step"><div class="n">3</div><h3>Automatizo com simplicidade</h3><p>Aplico a tecnologia adequada para a realidade do time, seja uma automação pontual, um painel de BI ou um sistema completo.</p></div>
   </div>
 </div></section>
 
-<section id="casos"><div class="wrap">
-  <span class="kicker">Casos reais</span>
-  <h2>O que eu já fiz, contado de um jeito simples</h2>
-  <p class="intro">Cada caso mostra o problema, o que eu fiz e o que mudou. Se você é da área, abre "detalhes técnicos".</p>
+<section id="casos" style="padding-top:12px"><div class="wrap">
+  <span class="kicker">Casos reais em operação</span>
+  <h2>Entregas aplicadas em diferentes setores</h2>
+  <p class="intro">Cada projeto abaixo nasceu de uma dor real de operação. Os detalhes técnicos de arquitetura e ferramentas estão disponíveis logo abaixo de cada caso.</p>
 
   <article class="case" id="konnect-erp">
-    <span class="tag">K. Merchandising · varejo · 2026 até hoje</span>
-    <h3>De supervisor de rua a criador do sistema usado pela empresa toda</h3>
+    <span class="tag">K. Merchandising · Varejo &amp; Operações · 2026 até hoje</span>
+    <h3>Konnect: da supervisão de campo ao sistema utilizado por toda a empresa</h3>
     <div class="cols">
-      <div><h4>O problema</h4><p>A empresa cuida de equipes de promotores em supermercados de MG e ES. Presença, quilometragem, pagamentos e relatórios eram controlados em planilhas separadas, com muito retrabalho e risco de erro.</p></div>
-      <div><h4>O que eu fiz</h4><p>Comecei como supervisor de campo e criei ferramentas por conta própria. Deu certo e fui convidado a criar o sistema da empresa, o Konnect, que segue evoluindo com novas melhorias todos os dias.</p></div>
-      <div><h4>O que mudou</h4><p>Hoje a empresa toda usa o sistema. Financeiro, RH, equipe de campo, marketing e recrutamento ganharam muito tempo, reduziram erros e passaram a ter controles e indicadores claros.</p></div>
+      <div><h4>O cenário</h4><p>Equipes de promotores em redes varejistas de MG e ES tinham presença, quilometragem, pagamentos, roteiros e relatórios controlados em planilhas separadas por setor.</p></div>
+      <div><h4>O que construí</h4><p>Iniciei como supervisor criando automações para minha equipe. Com os resultados, fui convidado a estruturar a área de sistemas e desenvolver o Konnect para integrar toda a operação.</p></div>
+      <div><h4>Resultado na operação</h4><p>Hoje toda a empresa utiliza o Konnect, conectando financeiro, RH, campo, marketing e recrutamento com ganho expressivo de tempo, redução de erros, indicadores claros e evolução diária.</p></div>
     </div>
-    <a class="shot" href="./assets/screens/konnect-hubs.png" target="_blank"><img src="./assets/screens/konnect-hubs.png" alt="Tela inicial do sistema Konnect"></a>
-    <details><summary>Detalhes técnicos</summary><p>Sistema web e app mobile com banco PostgreSQL (Supabase), Python e integrações via API. Geração de remessa PIX em lote, controle de KM e reembolsos, roteirização com dados de campo (Involves), relatórios fotográficos em PDF e painéis de indicadores. Levantamento com 6 áreas e mapeamento de processos em Draw.io.</p></details>
+    <a class="shot" href="./assets/screens/konnect-hubs.png" target="_blank"><img src="./assets/screens/konnect-hubs.png" alt="Painel principal do sistema Konnect"></a>
+    <details><summary>Ver arquitetura e ferramentas utilizadas</summary><p>Mapeamento de fluxos com as áreas (Draw.io), aplicação web e app mobile de campo com banco relacional PostgreSQL (Supabase), Python e integrações via API. Automação de remessas PIX em lote, apuração de quilometragem e reembolsos, roteirização inteligente integrada a dados de campo (Involves), geração automatizada de relatórios fotográficos em PDF e painéis gerenciais.</p></details>
   </article>
 
   <article class="case" id="fiscweb">
-    <span class="tag">Governo de Minas · 2º lugar no Prêmio Inova MG</span>
-    <h3>De fiscalização lenta na mão para mais de 10x mais entregas automatizadas</h3>
+    <span class="tag">Governo de Minas Gerais (SEPLAG/MG) · 2º lugar no Prêmio Inova MG</span>
+    <h3>FiscWeb MG: de fiscalização manual a mais de 10x mais entregas automatizadas</h3>
     <div class="cols">
-      <div><h4>O problema</h4><p>Na Cidade Administrativa, eu era o fiscal de contratos e fazia tudo na mão. Cada fiscalização demorava muito e limitava quanto a equipe conseguia acompanhar.</p></div>
-      <div><h4>O que eu fiz</h4><p>Me juntei com os diretores e criamos juntos o FiscWeb MG, um sistema para automatizar o processo e organizar a fiscalização do começo ao fim.</p></div>
-      <div><h4>O que mudou</h4><p>O tempo de cada fiscalização caiu drasticamente e passamos a fazer mais de 10x mais fiscalizações, tudo automatizado. O projeto conquistou o 2º lugar no Prêmio Inova Minas Gerais 2020.</p></div>
+      <div><h4>O cenário</h4><p>Na Cidade Administrativa, atuando na fiscalização de contratos públicos, todo o fluxo era manual e demorado, limitando a capacidade de acompanhamento da equipe.</p></div>
+      <div><h4>O que construí</h4><p>A partir da vivência prática como fiscal na ponta, uni forças com os diretores para desenhar e implementar o FiscWeb MG, padronizando e automatizando o processo de ponta a ponta.</p></div>
+      <div><h4>Resultado na operação</h4><p>O tempo de cada fiscalização caiu drasticamente, a equipe passou a realizar mais de 10 vezes mais fiscalizações e o projeto conquistou o 2º lugar no Prêmio Inova Minas Gerais (2020).</p></div>
     </div>
-    <a class="shot" href="./assets/screens/fiscweb-mg.png" target="_blank"><img src="./assets/screens/fiscweb-mg.png" alt="Tela do FiscWeb MG"></a>
-    <details><summary>Detalhes técnicos</summary><p>Mais de 6 anos na SEPLAG/MG com gestão e fiscalização de contratos públicos, execução orçamentária, indicadores em BI (SIAD), termos de referência e notas técnicas.</p></details>
+    <a class="shot" href="./assets/screens/fiscweb-mg.png" target="_blank"><img src="./assets/screens/fiscweb-mg.png" alt="Interface do FiscWeb MG"></a>
+    <details><summary>Ver escopo técnico e governança</summary><p>Mais de 6 anos de atuação na SEPLAG/MG com gestão e fiscalização de contratos administrativos, controle de execução financeiro-orçamentária, indicadores em BI (SIAD), padronização documental, termos de referência e notas técnicas.</p></details>
   </article>
 
   <article class="case" id="demandapro">
-    <span class="tag">DemandaPro · gestão para gabinetes e câmaras</span>
-    <h3>Fim das demandas perdidas entre a rua, o gabinete e a prefeitura</h3>
+    <span class="tag">DemandaPro · Gestão Pública &amp; Produtividade</span>
+    <h3>Rastreabilidade completa de demandas entre a rua, o gabinete e a prefeitura</h3>
     <div class="cols">
-      <div><h4>O problema</h4><p>O assessor na rua precisava tirar foto, escrever no Word na mão e mandar por e-mail. Ninguém sabia se o pedido foi aberto, qual foi o retorno nem quanto cada assessor produzia.</p></div>
-      <div><h4>O que eu fiz</h4><p>Criei um sistema com níveis de acesso por gabinete (expansível para vários gabinetes e câmaras): o assessor registra direto na ponta, uma pessoa central recebe, envia para a prefeitura e atualiza os resultados.</p></div>
-      <div><h4>O que mudou</h4><p>O chefe de gabinete vê indicadores reais de produtividade de cada assessor, nenhum pedido se perde no caminho e o vereador consegue comprovar todo o trabalho entregue.</p></div>
+      <div><h4>O cenário</h4><p>Assessores externos registravam pedidos por fotos soltas, documentos manuais em Word e e-mails sem acompanhamento centralizado de retorno ou produtividade.</p></div>
+      <div><h4>O que construí</h4><p>Desenvolvi uma plataforma web expansível para múltiplos gabinetes e câmaras com níveis de acesso por perfil: registro direto na ponta, triagem central e envio formal à prefeitura.</p></div>
+      <div><h4>Resultado na operação</h4><p>Nenhuma demanda se perde no caminho, os retornos ficam documentados e o chefe de gabinete acompanha indicadores reais de produtividade individual e entregas comprovadas.</p></div>
     </div>
-    <a class="shot" href="./assets/screens/demandapro-painel-voz-ia.png" target="_blank"><img src="./assets/screens/demandapro-painel-voz-ia.png" alt="Painel do DemandaPro"></a>
-    <details><summary>Detalhes técnicos</summary><p>Sistema web multiperfil (assessor de campo, central de demandas e chefe de gabinete), controle de status até o retorno da prefeitura, indicadores individuais de produtividade, exportação em PDF/Excel e recursos assistidos por IA.</p></details>
+    <a class="shot" href="./assets/screens/demandapro-painel-voz-ia.png" target="_blank"><img src="./assets/screens/demandapro-painel-voz-ia.png" alt="Painel do sistema DemandaPro"></a>
+    <details><summary>Ver recursos técnicos</summary><p>Aplicação web multiperfil (assessor externo, central de atendimento e chefia de gabinete), controle de fluxo de status até resposta oficial, indicadores individuais de desempenho, relatórios em PDF/Excel e apoio de Inteligência Artificial.</p></details>
   </article>
 
   <article class="case" id="ourofit">
-    <span class="tag">OuroFit · consultoria operacional · academia</span>
-    <h3>Operação de academia organizada da inauguração até a rotina</h3>
+    <span class="tag">OuroFit · Consultoria e Estruturação Operacional</span>
+    <h3>Operação estruturada desde a inauguração até a rotina diária</h3>
     <div class="cols">
-      <div><h4>O problema</h4><p>Na abertura de uma academia, existem dezenas de documentos, controles e rotinas para organizar ao mesmo tempo sem deixar a operação travar.</p></div>
-      <div><h4>O que eu fiz</h4><p>Atuei como consultor organizando a operação como um todo: da preparação para a inauguração até a organização completa de documentos, controles e fluxo do dia a dia.</p></div>
-      <div><h4>O que mudou</h4><p>Entreguei a operação estruturada, com todos os documentos organizados e funcionando bem na rotina.</p></div>
+      <div><h4>O cenário</h4><p>A inauguração de uma academia exige organizar simultaneamente documentação, controles administrativos e fluxos entre recepção, financeiro e atendimento.</p></div>
+      <div><h4>O que construí</h4><p>Conduzi a consultoria operacional acompanhando desde a preparação pré-abertura até a padronização completa de documentos, controles e rotinas de trabalho.</p></div>
+      <div><h4>Resultado na operação</h4><p>Operação entregue estruturada, documentada e rodando com previsibilidade no dia a dia.</p></div>
     </div>
-    <details><summary>Detalhes técnicos</summary><p>Consultoria de processos, organização documental, estruturação de rotinas administrativas e financeiras e padronização operacional para abertura e operação contínua.</p></details>
+    <details><summary>Ver escopo aplicado</summary><p>Mapeamento e padronização de processos operacionais, organização documental, definição de controles administrativos e financeiros e orientação prática para execução diária.</p></details>
   </article>
 </div></section>
 
-<section id="historia"><div class="wrap">
-  <span class="kicker">Minha história</span>
-  <h2>Sempre perto de quem faz o trabalho</h2>
+<section id="historia" style="padding-top:12px"><div class="wrap">
+  <span class="kicker">Trajetória profissional</span>
+  <h2>Visão de negócio aliada à execução técnica</h2>
   <div class="timeline">
-    <div class="tl"><small>2026 até hoje</small><h3>K. Merchandising</h3><p>Entrei como supervisor de uma equipe de rua. As ferramentas que criei viraram o sistema usado hoje por toda a empresa, e sigo evoluindo com novas melhorias a cada dia.</p></div>
-    <div class="tl"><small>2026</small><h3>Hunter Investimentos, ligada ao BTG Pactual</h3><p>Passei pelas áreas comercial, financeira, planejamento e atendimento, organizei os processos e participei junto com a liderança da construção do sistema interno de gestão do escritório (Falcon).</p></div>
-    <div class="tl"><small>2019 a 2026</small><h3>Governo de Minas, Cidade Administrativa (SEPLAG/MG)</h3><p>Mais de 6 anos cuidando de contratos públicos. Como fiscal, juntei com os diretores para criar o FiscWeb MG, multiplicando por mais de 10x as entregas e conquistando o 2º lugar no Prêmio Inova Minas Gerais.</p></div>
-    <div class="tl"><small>Formação</small><h3>Gestão Financeira, MBA em Mercado Financeiro e Pós em Gestão Comercial</h3><p>Estácio e UNINTER.</p></div>
+    <div class="tl"><small>2026 até hoje</small><h3>K. Merchandising · Desenvolvedor de Sistemas e Automação de Processos</h3><p>Iniciei como Supervisor de Operações em campo e fui convidado a estruturar a frente interna de sistemas, criando o Konnect para integrar toda a empresa.</p></div>
+    <div class="tl"><small>2026</small><h3>Hunter Investimentos (vinculada ao BTG Pactual) · Processos e Automação</h3><p>Mapeamento e padronização dos fluxos das áreas comercial, financeira, planejamento e atendimento, controles gerenciais (DRE/DFC) e participação junto à liderança na construção do sistema interno Falcon.</p></div>
+    <div class="tl"><small>2019 a 2026</small><h3>Governo de Minas Gerais · SEPLAG/MG (Cidade Administrativa)</h3><p>Mais de 6 anos na gestão e fiscalização de contratos públicos e indicadores orçamentários. Cocriação do FiscWeb MG (+10x entregas automatizadas e 2º lugar no Prêmio Inova Minas Gerais 2020).</p></div>
+    <div class="tl"><small>Formação Acadêmica</small><h3>Gestão Financeira · MBA em Mercado Financeiro · Pós em Gestão Comercial</h3><p>Graduação pela Estácio (2024), MBA pela UNINTER (2025) e Pós-graduação pela UNINTER (2026).</p></div>
   </div>
 </div></section>
 
-<section id="contato"><div class="wrap">
+<section id="contato" style="padding-top:12px"><div class="wrap">
   <div class="contact">
-    <span class="kicker" style="color:#F4A68C">Vamos conversar?</span>
-    <h2>Procuro meu próximo desafio</h2>
-    <p>Busco uma vaga como Analista de Processos, Melhoria Contínua ou Automação. Moro em Belo Horizonte e topo presencial, híbrido ou remoto. Me chama, eu respondo rápido.</p>
-    <div class="cta">
-      <a class="btn btn-main" href="https://wa.me/5531994138886" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn-alt" href="https://www.linkedin.com/in/leonardo-m-ornelas/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-alt" href="mailto:leonardovicenteornelas@yahoo.com.br">E-mail</a>
-      <a class="btn btn-alt" href="./Curriculo_Leonardo_Ornelas.pdf" target="_blank">Currículo (PDF)</a>
+    <span class="pill-top">Contato direto</span>
+    <h2 style="margin-top:14px">Aberto a oportunidades em Processos, Melhoria Contínua e Automação</h2>
+    <p style="margin-top:10px">Baseado em Belo Horizonte/MG, com disponibilidade para atuação presencial, híbrida ou remota.</p>
+    <div class="cta" style="margin-top:26px">
+      <a class="btn btn-main" href="https://wa.me/5531994138886" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/leonardo-m-ornelas/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:leonardovicenteornelas@yahoo.com.br">E-mail</a>
+      <a class="btn btn-ghost" href="./Curriculo_Leonardo_Ornelas.pdf" target="_blank">Currículo (PDF)</a>
     </div>
   </div>
-  <div class="tech"><b>Para recrutadores e pessoal de tecnologia:</b> mapeamento de processos (BPMN, Draw.io), Lean e melhoria contínua, Power Automate, SharePoint, Python, SQL (PostgreSQL, Supabase), Power BI, Excel avançado, Inteligência Artificial aplicada, GitHub e Kanban (ClickUp, Trello).</div>
+  <div class="tech"><b>Competências e ferramentas:</b> Mapeamento de Processos (BPMN, Draw.io), Melhoria Contínua, Lean, Levantamento de Requisitos, Padronização (POPs e Playbooks), Automação de Processos, Power Automate, SharePoint, Python, SQL (PostgreSQL, Supabase), Power BI, Excel Avançado, Inteligência Artificial Aplicada, Gestão de Contratos, Controle Financeiro (DRE, DFC) e Kanban (ClickUp, Trello).</div>
 </div></section>
 
-<footer>Leonardo Ornelas · Belo Horizonte, MG · <a href="https://github.com/leonardovicenteornelas-cmyk">GitHub</a></footer>
+<footer>Leonardo Ornelas · Belo Horizonte, MG · <a href="https://github.com/leonardovicenteornelas-cmyk">GitHub</a> · <a href="https://www.linkedin.com/in/leonardo-m-ornelas/">LinkedIn</a></footer>
 </body>
 </html>
